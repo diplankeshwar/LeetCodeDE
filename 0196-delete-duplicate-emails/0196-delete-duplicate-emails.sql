@@ -1,5 +1,9 @@
-DELETE a
-FROM Person a
-JOIN Person b
-ON a.email = b.email
-WHERE a.id > b.id;
+with CTE AS (
+    SELECT email , MIN(id) AS id_to_keep
+    FROM Person
+    GROUP BY email
+)
+
+DELETE
+FROM Person
+WHERE id NOT IN (SELECT id_to_keep FROM CTE);
